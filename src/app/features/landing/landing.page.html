@@ -1,0 +1,26 @@
+<article class="landing">
+  <header class="hero">
+    <h1 class="title" [style.--chars]="title().length">{{ title() }}</h1>
+    <p class="subtitle">{{ 'landing.subtitle' | t: { name: profile().name } }}</p>
+    <p class="tagline">{{ 'landing.tagline' | t }}</p>
+    <ide-logo class="mark" />
+  </header>
+
+  <div class="body">
+    <p>{{ 'landing.body.1' | t }}</p>
+    <p>{{ 'landing.body.2' | t }}</p>
+  </div>
+
+  <aside class="shortcuts" [attr.aria-label]="'landing.shortcuts' | t">
+    <ul>
+      @for (shortcut of shortcuts(); track shortcut.commandId) {
+        <li>
+          <button type="button" class="shortcut" (click)="run(shortcut.commandId)">
+            <span class="shortcut-label">{{ shortcut.label | t }}</span>
+            <ide-kbd [keys]="shortcut.keys" />
+          </button>
+        </li>
+      }
+    </ul>
+  </aside>
+</article>

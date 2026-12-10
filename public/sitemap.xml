@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://murilo-rosa.dev/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/about</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/projects</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/typescript</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/javascript</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/angular</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/react</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/rxjs</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/ngrx</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/nodejs</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/scss</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/jest</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/vitest</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/playwright</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/docker</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://murilo-rosa.dev/technologies/figma</loc><lastmod>2026-11-26</lastmod></url>
+</urlset>

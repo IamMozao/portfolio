@@ -1,0 +1,31 @@
+@if (workbench.exited()) {
+  <ide-goodbye />
+} @else {
+  <a class="skip-link" href="#editor-content" (click)="skipToContent($event)">{{ 'skip.link' | t }}</a>
+
+  <div
+    class="workbench"
+    [class.workbench--panel-hidden]="!workbench.panelOpen()"
+    [class.workbench--panel-max]="workbench.panelMaximized()"
+    [style.--panel-height]="workbench.panelHeight() + 'px'"
+  >
+    <ide-title-bar class="title" />
+    <ide-activity-bar class="activity" />
+
+    <main class="editor">
+      <ide-editor-tabs />
+      <ide-breadcrumbs />
+      <div #content id="editor-content" class="editor-content" tabindex="-1">
+        <router-outlet />
+      </div>
+    </main>
+
+    @if (workbench.panelOpen()) {
+      <ide-panel class="panel" />
+    }
+  </div>
+
+  <ide-command-palette />
+  <ide-settings-dialog />
+  <ide-help-dialog />
+}

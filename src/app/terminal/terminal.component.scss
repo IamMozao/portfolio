@@ -1,0 +1,154 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0.75rem 1.5rem 0.5rem;
+  font-family: var(--font-code);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--fg);
+  cursor: text;
+}
+
+.scrollback {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.line {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pre {
+  font: inherit;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.ps1 {
+  color: var(--accent);
+  margin-inline-end: 0.5ch;
+  white-space: nowrap;
+}
+
+.tone-muted {
+  color: var(--fg-muted);
+}
+.tone-accent {
+  color: var(--accent);
+}
+.tone-success {
+  color: var(--success);
+}
+.tone-warning {
+  color: var(--warning);
+}
+.tone-error {
+  color: var(--danger);
+}
+
+a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent);
+    text-decoration-style: solid;
+  }
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2.5ch;
+  padding: 0;
+  list-style: none;
+}
+
+.table {
+  border-collapse: collapse;
+  margin-block: 0.25rem;
+
+  th {
+    text-align: start;
+    color: var(--fg-muted);
+    font-weight: 400;
+    padding-inline-end: 3ch;
+  }
+
+  td {
+    padding-inline-end: 3ch;
+    vertical-align: top;
+  }
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 14ch minmax(4rem, 32ch) auto;
+  align-items: center;
+  gap: 1.5ch;
+  text-decoration: none;
+  border-radius: 2px;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--accent-soft);
+  }
+}
+
+.bar-track {
+  height: 0.7em;
+  background: var(--ide-minus-10);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.bar-caption {
+  color: var(--fg-muted);
+}
+
+.input-row {
+  display: flex;
+  align-items: baseline;
+  padding-block-start: 0.25rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  caret-color: var(--caret);
+  caret-shape: block;
+
+  &::placeholder {
+    color: var(--fg);
+    opacity: 1;
+  }
+
+  &:focus::placeholder {
+    opacity: 0.45;
+  }
+}
+
+.input-row:focus-within .ps1 {
+  text-shadow: 0 0 8px var(--accent-soft);
+}

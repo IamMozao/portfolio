@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  font-family: var(--font-code);
+  font-size: 1rem;
+  line-height: var(--code-line-height);
+  color: var(--fg);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: var(--gutter-width) minmax(0, 1fr);
+  min-height: var(--code-line-height);
+  scroll-margin-top: 1rem;
+
+  &:target .content,
+  &:hover .content {
+    background: var(--line-highlight);
+  }
+}
+
+.line--highlight .content {
+  animation: flash 2.4s var(--ease-out);
+}
+
+@keyframes flash {
+  0%,
+  30% {
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+}
+
+.number {
+  padding-inline-start: 1.125rem;
+  color: var(--fg);
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.content {
+  padding-inline: calc(var(--indent, 0) * 2.25ch) 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  border-radius: 2px;
+}
+
+.token--keyword {
+  color: var(--code-keyword);
+}
+.token--storage {
+  color: var(--code-type);
+}
+.token--class {
+  color: var(--code-class);
+}
+.token--class-name {
+  color: var(--code-class-name);
+}
+.token--function {
+  color: var(--code-function);
+}
+.token--property {
+  color: var(--code-property);
+}
+.token--string {
+  color: var(--code-string);
+}
+.token--number {
+  color: var(--code-number);
+}
+.token--comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.token--punctuation,
+.token--plain,
+.token--module {
+  color: var(--code-syntax);
+}
+
+.token--link {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  border-radius: 2px;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-style: solid;
+    background: var(--accent-soft);
+  }
+}

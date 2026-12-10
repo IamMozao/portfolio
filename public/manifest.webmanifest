@@ -1,0 +1,19 @@
+{
+  "name": "Murilo Rosa · Portfolio IDE",
+  "short_name": "murilo.dev",
+  "description": "Murilo Rosa's portfolio, built as a working IDE.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#253840",
+  "theme_color": "#162226",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Projects", "url": "/projects" },
+    { "name": "Technologies", "url": "/technologies" }
+  ]
+}

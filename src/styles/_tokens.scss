@@ -1,0 +1,54 @@
+:root {
+  --font-display: 'Caprasimo', 'Bree Serif', Georgia, serif;
+  --font-serif: 'Bree Serif', Georgia, serif;
+  --font-code: 'Quantico', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-ui: 'League Spartan', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-label: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --titlebar-height: 2.8125rem;
+  --activity-width: 6.8125rem;
+  --activity-icon: 3rem;
+  --tabs-height: 3.3125rem;
+  --tab-width: 15.625rem;
+  --breadcrumbs-height: 1.3125rem;
+  --gutter-width: 4.4375rem;
+  --code-line-height: 1.9375rem;
+  --panel-config-width: 3.875rem;
+  --year-rail-width: 7.75rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 13px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 180ms;
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --activity-width: 4rem;
+    --activity-icon: 2rem;
+    --tab-width: 12rem;
+    --gutter-width: 3.5rem;
+    --code-line-height: 1.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --titlebar-height: 3rem;
+    --activity-width: 100%;
+    --activity-icon: 1.5rem;
+    --tabs-height: 2.75rem;
+    --tab-width: auto;
+    --gutter-width: 2.5rem;
+    --code-line-height: 1.6rem;
+  }
+}
+
+:root[data-font-scale='sm'] {
+  font-size: 87.5%;
+}
+:root[data-font-scale='lg'] {
+  font-size: 112.5%;
+}

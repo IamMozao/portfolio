@@ -1,0 +1,38 @@
+<div #root class="root" [class.root--end]="align() === 'end'" [class.root--up]="direction() === 'up'">
+  <button
+    #trigger
+    type="button"
+    class="trigger"
+    [class.trigger--icon]="!!icon()"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="open() ? menuId : null"
+    [attr.aria-label]="icon() ? label() : null"
+    (click)="toggle()"
+    (keydown)="onTriggerKeydown($event)"
+  >
+    @if (icon(); as name) {
+      <ide-icon [name]="name" />
+    } @else {
+      {{ label() }}
+    }
+  </button>
+
+  @if (open()) {
+    <ul class="menu" role="menu" [id]="menuId" [attr.aria-label]="label()" (keydown)="onMenuKeydown($event)">
+      @for (item of items(); track item.label) {
+        @if (item.separatorBefore) {
+          <li role="separator" class="separator"></li>
+        }
+        <li role="none">
+          <button #menuItem type="button" role="menuitem" tabindex="-1" class="item" (click)="run(item)">
+            <span>{{ item.label }}</span>
+            @if (keysFor(item); as keys) {
+              <ide-kbd [keys]="keys" />
+            }
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

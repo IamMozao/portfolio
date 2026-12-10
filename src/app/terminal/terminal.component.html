@@ -1,0 +1,97 @@
+<div #scroller class="scrollback" role="log" aria-live="polite" [attr.aria-label]="'terminal.output' | t">
+  @for (line of store.lines(); track line.id) {
+    @switch (line.kind) {
+      @case ('prompt') {
+        <div class="line">
+          <span class="ps1">{{ line.cwd }}</span>
+          <span class="echo">{{ line.input }}</span>
+        </div>
+      }
+      @case ('text') {
+        <div [class]="'line tone-' + line.tone">{{ line.text }}</div>
+      }
+      @case ('pre') {
+        <pre [class]="'line pre tone-' + line.tone">{{ line.text }}</pre>
+      }
+      @case ('link') {
+        <div class="line">
+          @if (isExternal(line.url)) {
+            <a [href]="line.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="line.label">{{
+              line.text
+            }}</a>
+          } @else {
+            <a [href]="line.url" (click)="navigate($event, line.url)" [attr.aria-label]="line.label">{{ line.text }}</a>
+          }
+        </div>
+      }
+      @case ('columns') {
+        <ul class="line columns">
+          @for (item of line.items; track $index) {
+            <li [class]="'tone-' + (item.tone ?? 'default')">
+              @if (item.route; as route) {
+                <a [href]="route" (click)="navigate($event, route)">{{ item.text }}</a>
+              } @else {
+                <span>{{ item.text }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+      @case ('table') {
+        <table class="line table">
+          <thead>
+            <tr>
+              @for (heading of line.header; track $index) {
+                <th scope="col">{{ heading }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of line.rows; track $index) {
+              <tr>
+                @for (cell of row; track $index) {
+                  <td [class]="'tone-' + (cell.tone ?? 'default')">
+                    @if (cell.route; as route) {
+                      <a [href]="route" (click)="navigate($event, route)">{{ cell.text }}</a>
+                    } @else {
+                      <span>{{ cell.text }}</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+      @case ('bar') {
+        <a class="line bar" [href]="line.route" (click)="navigate($event, line.route)">
+          <span class="bar-label">{{ line.label }}</span>
+          <span class="bar-track" aria-hidden="true">
+            <span class="bar-fill" [style.width.%]="line.ratio * 100" [style.background-color]="line.color"></span>
+          </span>
+          <span class="bar-caption">{{ line.caption }}</span>
+        </a>
+      }
+    }
+  }
+</div>
+
+<form class="input-row" (submit)="submit($event)">
+  <label class="ps1" [for]="inputId">{{ store.prompt() }}</label>
+  <input
+    #input
+    class="input"
+    type="text"
+    [id]="inputId"
+    [value]="draft()"
+    (input)="draft.set(input.value)"
+    (keydown)="onKeydown($event)"
+    [placeholder]="'terminal.placeholder' | t"
+    [attr.aria-label]="'terminal.input' | t"
+    [readOnly]="store.running()"
+    autocomplete="off"
+    autocapitalize="off"
+    spellcheck="false"
+    enterkeyhint="go"
+  />
+</form>

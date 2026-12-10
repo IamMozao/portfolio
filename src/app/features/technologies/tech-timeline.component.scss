@@ -1,0 +1,78 @@
+:host {
+  display: block;
+  font-family: var(--font-code);
+}
+
+.heading {
+  margin: 0 0 0.75rem;
+  color: var(--fg-muted);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.years {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.year {
+  flex: 1;
+  padding-block-end: 0.25rem;
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.year--active {
+  color: var(--fg);
+  box-shadow: inset 0 -3px 0 var(--color);
+}
+
+.bars {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-row {
+  position: relative;
+  height: 1.6rem;
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--start) * 100%);
+  width: calc(var(--width) * 100%);
+  min-width: 0.5rem;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color) 30%, transparent);
+  box-shadow: inset 3px 0 0 var(--color);
+  color: var(--fg);
+  text-decoration: none;
+  overflow: visible;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--color) 50%, transparent);
+  }
+}
+
+.bar-label {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0.5rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.bar--late .bar-label {
+  inset-inline: auto calc(100% + 0.5rem);
+}

@@ -1,0 +1,109 @@
+:host {
+  display: block;
+  font-family: var(--font-code);
+  --label-width: 8.5rem;
+  --value-width: 5rem;
+}
+
+.chart {
+  margin: 0;
+}
+
+.rows {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr) var(--value-width);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: background var(--duration) var(--ease-out);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--line-highlight);
+    color: var(--fg);
+  }
+}
+
+.row--selected {
+  color: var(--fg);
+  background: var(--line-highlight);
+
+  .bar {
+    background: var(--bar-color);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--bar-color) 45%, transparent);
+  }
+
+  .value {
+    color: var(--fg);
+    font-weight: 700;
+  }
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track {
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--border);
+}
+
+.bar {
+  display: block;
+  width: calc(var(--ratio) * 100%);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ide-minus-40);
+  transform-origin: left;
+  animation: grow 600ms var(--ease-out) both;
+  transition: background var(--duration) var(--ease-out);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.axis {
+  position: relative;
+  height: 1.25rem;
+  margin-inline: calc(var(--label-width) + 1.15rem) calc(var(--value-width) + 1.15rem);
+  margin-block-start: 0.35rem;
+  border-top: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+
+  span {
+    position: absolute;
+    inset-inline-start: calc(var(--position) * 100%);
+    translate: -50% 0;
+  }
+}
+
+@media (max-width: 767px) {
+  :host {
+    --label-width: 6rem;
+    --value-width: 3.75rem;
+  }
+}

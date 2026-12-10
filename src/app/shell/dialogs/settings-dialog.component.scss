@@ -1,0 +1,162 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend,
+.field > span {
+  display: block;
+  margin-block-end: 0.5rem;
+  color: var(--fg-muted);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.theme {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--accent);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+}
+
+.swatch {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  grid-template-rows: 3fr 2fr;
+  height: 3rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+
+  span:nth-child(1) {
+    grid-row: span 2;
+  }
+}
+
+$previews: (
+  midnight: (
+    #1a272d,
+    #253840,
+    #1e2d33,
+  ),
+  dark-plus: (
+    #2c2c2c,
+    #1e1e1e,
+    #252526,
+  ),
+  light: (
+    #ececec,
+    #ffffff,
+    #f3f3f3,
+  ),
+  high-contrast: (
+    #000000,
+    #000000,
+    #6fc3df,
+  ),
+);
+
+@each $name, $colors in $previews {
+  [data-preview='#{$name}'] .swatch {
+    @for $i from 1 through 3 {
+      span:nth-child(#{$i}) {
+        background: nth($colors, $i);
+      }
+    }
+  }
+}
+
+select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-input);
+}
+
+.segmented {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+
+  label {
+    position: relative;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: block;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+  }
+
+  input:checked + span {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+
+  input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--accent);
+  }
+}
+
+.reset {
+  justify-self: start;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}

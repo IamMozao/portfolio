@@ -1,0 +1,78 @@
+<div class="split" [class.split--open]="!!selected()">
+  <section class="tiles-pane" aria-labelledby="techs-heading">
+    <h1 id="techs-heading" class="visually-hidden">{{ 'tech.heading' | t }}</h1>
+    <p class="comment">// {{ 'tech.hint' | t }}</p>
+
+    <ul class="tiles">
+      @for (entry of queries.experience(); track entry.technology.id) {
+        @let isSelected = selected()?.technology.id === entry.technology.id;
+        <li>
+          <a
+            class="tile"
+            [class.tile--selected]="isSelected"
+            [class.tile--unused]="entry.years === 0"
+            [routerLink]="isSelected ? ['/technologies'] : ['/technologies', entry.technology.id]"
+            [attr.aria-current]="isSelected ? 'true' : null"
+            [style.--tech-color]="entry.technology.color"
+          >
+            <span class="monogram" aria-hidden="true">{{ entry.technology.monogram }}</span>
+            <span class="name">{{ entry.technology.name }}</span>
+            <span class="years">{{ 'tech.years' | t: { years: entry.years } }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+
+  @if (selected(); as entry) {
+    <section class="chart-pane" aria-labelledby="chart-heading">
+      <header class="chart-header">
+        <h2 id="chart-heading" class="chart-title">
+          <ide-icon name="bar-chart" />
+          experience.chart.mz
+          <span class="chart-subject">· {{ entry.technology.name }}</span>
+        </h2>
+        <a class="icon-button" routerLink="/technologies" [attr.aria-label]="'tech.close' | t">
+          <ide-icon name="x" />
+        </a>
+      </header>
+
+      <div class="summary" [style.--tech-color]="entry.technology.color">
+        <span class="summary-monogram" aria-hidden="true">{{ entry.technology.monogram }}</span>
+        <div>
+          <p class="summary-years">{{ 'tech.years' | t: { years: entry.years } }}</p>
+          <p class="summary-meta">
+            @if (entry.firstYear !== null) {
+              {{ 'tech.since' | t: { year: entry.firstYear } }} ·
+              @if (entry.ongoing) {
+                {{ 'tech.ongoing' | t }}
+              } @else {
+                {{ 'tech.lastUsed' | t: { year: entry.lastYear ?? '' } }}
+              }
+            } @else if (entry.years === 0) {
+              {{ 'tech.none' | t }}
+            }
+          </p>
+          <p class="summary-description">{{ entry.technology.description }}</p>
+        </div>
+      </div>
+
+      <h3 class="section-title">{{ 'tech.chart' | t }}</h3>
+      <ide-experience-chart [experience]="queries.experience()" [selectedId]="entry.technology.id" />
+
+      @if (entry.projects.length > 0 && queries.yearSpan(); as span) {
+        <ide-tech-timeline [entry]="entry" [span]="span" [now]="queries.now()" />
+
+        <h3 class="section-title">{{ 'tech.projectsUsing' | t: { name: entry.technology.name } }}</h3>
+        <ul class="projects">
+          @for (project of entry.projects; track project.id) {
+            <li>
+              <a [routerLink]="['/projects']" [fragment]="projectAnchor(project.id)">{{ project.name }}</a>
+              <span class="project-period">{{ formatPeriod(project.period) }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</div>

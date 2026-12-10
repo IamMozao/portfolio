@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('terminal', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('runs commands and navigates', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'Terminal command' });
+    await input.fill('open about');
+    await input.press('Enter');
+    await expect(page).toHaveURL(/\/about$/);
+  });
+
+  test('tab completes and keeps history', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'Terminal command' });
+    await input.fill('neof');
+    await input.press('Tab');
+    await expect(input).toHaveValue('neofetch ');
+    await input.press('Enter');
+    await expect(page.getByRole('log')).toContainText('Kernel:');
+    await input.press('ArrowUp');
+    await expect(input).toHaveValue('neofetch');
+  });
+
+  test('techs prints a clickable bar chart', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'Terminal command' });
+    await input.fill('techs');
+    await input.press('Enter');
+    await page
+      .getByRole('log')
+      .getByRole('link', { name: /Angular/ })
+      .click();
+    await expect(page).toHaveURL(/\/technologies\/angular$/);
+  });
+
+  test('theme command switches the theme', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'Terminal command' });
+    await input.fill('theme light');
+    await input.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  });
+});
+
+test('command palette finds anything', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('ControlOrMeta+k');
+  const search = page.getByRole('combobox');
+  await search.fill('rxjs');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/\/technologies\/rxjs$/);
+});

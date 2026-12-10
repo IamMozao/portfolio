@@ -1,0 +1,61 @@
+<section class="panel" [attr.aria-label]="'panel.label' | t">
+  <div
+    class="resize-handle"
+    role="separator"
+    tabindex="0"
+    aria-orientation="horizontal"
+    [attr.aria-label]="'panel.resize' | t"
+    [attr.aria-valuenow]="workbench.panelHeight()"
+    [attr.aria-valuemin]="minHeight"
+    [attr.aria-valuemax]="maxHeight()"
+    (pointerdown)="startResize($event)"
+    (keydown)="onResizeKeydown($event)"
+  ></div>
+
+  <div class="main">
+    <div class="tabs" role="tablist" [attr.aria-label]="'panel.label' | t">
+      @for (tab of tabs; track tab.id; let index = $index) {
+        @let selected = workbench.panelTab() === tab.id;
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          [id]="'panel-tab-' + tab.id"
+          [attr.aria-selected]="selected"
+          [attr.aria-controls]="'panel-view-' + tab.id"
+          [tabIndex]="selected ? 0 : -1"
+          (click)="selectTab(tab.id)"
+          (keydown)="onTabKeydown($event, index)"
+        >
+          {{ tab.label | t }}
+          @if (tab.id === 'warnings' && problems.count() > 0) {
+            <span class="badge">{{ problems.count() }}</span>
+          }
+        </button>
+      }
+    </div>
+
+    <div
+      class="view"
+      role="tabpanel"
+      [id]="'panel-view-' + workbench.panelTab()"
+      [attr.aria-labelledby]="'panel-tab-' + workbench.panelTab()"
+    >
+      @switch (workbench.panelTab()) {
+        @case ('terminal') {
+          <ide-terminal />
+        }
+        @case ('quick-run') {
+          <ide-quick-run />
+        }
+        @case ('warnings') {
+          <ide-warnings />
+        }
+      }
+    </div>
+  </div>
+
+  <div class="config">
+    <ide-menu [label]="'panel.options' | t" icon="more-horizontal" [items]="options()" align="end" direction="up" />
+  </div>
+</section>

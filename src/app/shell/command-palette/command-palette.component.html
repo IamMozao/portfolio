@@ -1,0 +1,65 @@
+<dialog
+  #dialog
+  class="palette"
+  [attr.aria-label]="'palette.label' | t"
+  (close)="workbench.closePalette()"
+  (click)="onBackdropClick($event)"
+>
+  <div class="search">
+    <ide-icon name="search" />
+    <input
+      #input
+      type="text"
+      role="combobox"
+      class="input"
+      aria-expanded="true"
+      aria-controls="palette-listbox"
+      aria-autocomplete="list"
+      [attr.aria-activedescendant]="activeId()"
+      [attr.aria-label]="'palette.placeholder' | t"
+      [placeholder]="'palette.placeholder' | t"
+      [value]="query()"
+      (input)="onInput(input.value)"
+      (keydown)="onKeydown($event)"
+      autocomplete="off"
+      spellcheck="false"
+    />
+  </div>
+
+  <div id="palette-listbox" role="listbox" class="results" [attr.aria-label]="'palette.label' | t">
+    @for (group of groups(); track group.kind) {
+      <div role="group" class="group" [attr.aria-label]="group.label">
+        <div class="group-label" aria-hidden="true">{{ group.label }}</div>
+        @for (row of group.rows; track row.id) {
+          <div
+            role="option"
+            class="option"
+            [id]="'palette-option-' + row.index"
+            [attr.aria-selected]="row.index === active()"
+            (click)="execute(row)"
+            (pointermove)="active.set(row.index)"
+          >
+            <ide-icon [name]="row.icon" class="option-icon" />
+            <span class="option-label">
+              @for (segment of row.segments; track $index) {
+                @if (segment.match) {
+                  <mark>{{ segment.text }}</mark>
+                } @else {
+                  <span>{{ segment.text }}</span>
+                }
+              }
+            </span>
+            <span class="option-detail">{{ row.detail }}</span>
+            @if (row.keys; as keys) {
+              <ide-kbd [keys]="keys" />
+            }
+          </div>
+        }
+      </div>
+    } @empty {
+      <p class="empty">{{ 'palette.empty' | t }}</p>
+    }
+  </div>
+
+  <p class="hint">{{ 'palette.hint' | t }}</p>
+</dialog>

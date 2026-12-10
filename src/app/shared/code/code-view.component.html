@@ -1,0 +1,37 @@
+<div class="code">
+  @for (line of rendered(); track $index; let index = $index) {
+    <div
+      class="line"
+      [class.line--highlight]="!!line.anchor && line.anchor === highlight()"
+      [attr.id]="line.anchor ?? null"
+    >
+      <span class="number" aria-hidden="true">{{ index + startAt() }}</span>
+      <code class="content" [style.--indent]="line.indent">
+        @for (token of line.tokens; track $index) {
+          @if (token.link; as link) {
+            @if (link.href) {
+              <a
+                [class]="'token token--' + token.kind + ' token--link'"
+                [href]="link.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="link.label"
+                >{{ token.text }}</a
+              >
+            } @else {
+              <a
+                [class]="'token token--' + token.kind + ' token--link'"
+                [routerLink]="link.commands"
+                [fragment]="link.fragment"
+                [attr.aria-label]="link.label"
+                >{{ token.text }}</a
+              >
+            }
+          } @else {
+            <span [class]="'token token--' + token.kind">{{ token.text }}</span>
+          }
+        }
+      </code>
+    </div>
+  }
+</div>

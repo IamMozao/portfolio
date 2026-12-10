@@ -1,0 +1,48 @@
+<header class="title-bar">
+  <a class="logo" routerLink="/" [attr.aria-label]="'page.welcome' | t">
+    <ide-icon name="code" />
+  </a>
+
+  <nav class="menus" [attr.aria-label]="'menu.label' | t">
+    <ide-menu [label]="'menu.file' | t" [items]="fileMenu()" />
+    <ide-menu [label]="'menu.download' | t" [items]="downloadMenu()" />
+    <ide-menu [label]="'menu.help' | t" [items]="helpMenu()" />
+  </nav>
+
+  <button type="button" class="search" (click)="workbench.openPalette()" aria-haspopup="dialog">
+    <ide-icon name="search" class="search-icon" />
+    <span class="search-label">{{ 'search.placeholder' | t }}</span>
+    @if (paletteKeys().length) {
+      <ide-kbd class="search-keys" [keys]="paletteKeys()" />
+    }
+  </button>
+
+  <div class="window-actions">
+    <button
+      type="button"
+      class="window-button"
+      (click)="run('workbench.panel')"
+      [attr.aria-label]="'window.hidePanel' | t"
+      [attr.aria-pressed]="workbench.panelOpen()"
+    >
+      <ide-icon name="minus" />
+    </button>
+    <button
+      type="button"
+      class="window-button window-button--desktop"
+      (click)="run('view.fullscreen')"
+      [attr.aria-label]="'window.fullscreen' | t"
+      [attr.aria-pressed]="workbench.fullscreen()"
+    >
+      <ide-icon [name]="workbench.fullscreen() ? 'copy' : 'square'" />
+    </button>
+    <button
+      type="button"
+      class="window-button window-button--close"
+      (click)="run('workbench.exit')"
+      [attr.aria-label]="'window.close' | t"
+    >
+      <ide-icon name="x" />
+    </button>
+  </div>
+</header>

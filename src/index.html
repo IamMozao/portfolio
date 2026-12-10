@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="midnight" data-font-scale="md" data-motion="system" data-crt="false">
+  <head>
+    <meta charset="utf-8" />
+    <title>Murilo Rosa · Full-stack developer</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Murilo Rosa, freelance full-stack developer in Kraków. A portfolio that works like an IDE."
+    />
+    <meta name="author" content="Murilo Rosa" />
+    <meta name="theme-color" content="#162226" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Murilo Rosa" />
+    <meta property="og:title" content="Murilo Rosa · Full-stack developer" />
+    <meta property="og:description" content="A portfolio that works like an IDE. Open the terminal and type help." />
+    <meta property="og:url" content="https://murilo-rosa.dev" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caprasimo&family=League+Spartan:wght@100..500&family=Quantico:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300..700&display=swap"
+    />
+
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('ide.v1.settings');
+          if (!raw) return;
+          var s = JSON.parse(raw);
+          var root = document.documentElement;
+          if (s.theme) root.setAttribute('data-theme', s.theme);
+          if (s.fontScale) root.setAttribute('data-font-scale', s.fontScale);
+          if (s.motion) root.setAttribute('data-motion', s.motion);
+          if (typeof s.crt === 'boolean') root.setAttribute('data-crt', String(s.crt));
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Murilo Rosa",
+        "jobTitle": "Full-stack developer",
+        "url": "https://murilo-rosa.dev",
+        "address": { "@type": "PostalAddress", "addressLocality": "Kraków", "addressCountry": "PL" },
+        "knowsLanguage": ["pt", "en", "es", "pl"],
+        "knowsAbout": ["Angular", "TypeScript", "React", "RxJS", "Node.js"]
+      }
+    </script>
+  </head>
+  <body>
+    <ide-root></ide-root>
+    <noscript>
+      <p style="padding: 2rem; font-family: sans-serif">
+        This portfolio is an interactive IDE and needs JavaScript. The content is still readable: every page is
+        prerendered. Enable JavaScript for the terminal.
+      </p>
+    </noscript>
+  </body>
+</html>

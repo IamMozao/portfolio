@@ -1,0 +1,179 @@
+@mixin palette($p) {
+  @each $name, $value in $p {
+    --#{$name}: #{$value};
+  }
+}
+
+$midnight: (
+  ide-main: #253840,
+  ide-10: #21323a,
+  ide-20: #1e2d33,
+  ide-30: #1a272d,
+  ide-40: #162226,
+  ide-minus-10: #3b4c53,
+  ide-minus-20: #516066,
+  ide-minus-40: #7c888c,
+  ide-minus-60: #a8afb3,
+  ide-minus-70: #bec3c6,
+  ide-minus-80: #d3d7d9,
+  ide-minus-90: #e9ebec,
+  fg: #ffffff,
+  accent: #22ecaa,
+  accent-contrast: #0d1a1f,
+  caret: #d9d9d9,
+  success: #22ecaa,
+  warning: #f2c438,
+  danger: #ff8080,
+  code-keyword: #b694cc,
+  code-type: #87a5b8,
+  code-class: #6fc7b8,
+  code-class-name: #87a5b8,
+  code-function: #c2b56e,
+  code-property: #82a8ab,
+  code-string: #f2c438,
+  code-number: #ffab70,
+  code-comment: #a8afb3,
+  code-syntax: #96a2a8,
+);
+
+$dark-plus: (
+  ide-main: #1e1e1e,
+  ide-10: #212121,
+  ide-20: #252526,
+  ide-30: #2c2c2c,
+  ide-40: #323233,
+  ide-minus-10: #3c3c3c,
+  ide-minus-20: #4d4d4d,
+  ide-minus-40: #808080,
+  ide-minus-60: #a6a6a6,
+  ide-minus-70: #bbbbbb,
+  ide-minus-80: #cccccc,
+  ide-minus-90: #e5e5e5,
+  fg: #e6e6e6,
+  accent: #3794ff,
+  accent-contrast: #0b0b0b,
+  caret: #aeafad,
+  success: #89d185,
+  warning: #cca700,
+  danger: #f48771,
+  code-keyword: #a682a3,
+  code-type: #6b8fb3,
+  code-class: #5fa898,
+  code-class-name: #6b8fb3,
+  code-function: #b3b38a,
+  code-property: #7393a5,
+  code-string: #ce9178,
+  code-number: #b5cea8,
+  code-comment: #6a9955,
+  code-syntax: #8c8c8c,
+);
+
+$light: (
+  ide-main: #ffffff,
+  ide-10: #f7f7f7,
+  ide-20: #f3f3f3,
+  ide-30: #ececec,
+  ide-40: #e4e4e4,
+  ide-minus-10: #dcdcdc,
+  ide-minus-20: #c4c4c4,
+  ide-minus-40: #8a8a8a,
+  ide-minus-60: #5c5c5c,
+  ide-minus-70: #4a4a4a,
+  ide-minus-80: #333333,
+  ide-minus-90: #1f1f1f,
+  fg: #1f1f1f,
+  accent: #08734f,
+  accent-contrast: #ffffff,
+  caret: #1f1f1f,
+  success: #08734f,
+  warning: #8a6100,
+  danger: #c4211b,
+  code-keyword: #87619a,
+  code-type: #5a7590,
+  code-class: #3a7a8a,
+  code-class-name: #5a7590,
+  code-function: #8a7040,
+  code-property: #4d7480,
+  code-string: #a31515,
+  code-number: #08734f,
+  code-comment: #3c7a1f,
+  code-syntax: #6e6e6e,
+);
+
+$high-contrast: (
+  ide-main: #000000,
+  ide-10: #000000,
+  ide-20: #000000,
+  ide-30: #000000,
+  ide-40: #000000,
+  ide-minus-10: #1f1f1f,
+  ide-minus-20: #6fc3df,
+  ide-minus-40: #6fc3df,
+  ide-minus-60: #e0e0e0,
+  ide-minus-70: #f0f0f0,
+  ide-minus-80: #ffffff,
+  ide-minus-90: #ffffff,
+  fg: #ffffff,
+  accent: #ffd60a,
+  accent-contrast: #000000,
+  caret: #ffffff,
+  success: #3fff8f,
+  warning: #ffd60a,
+  danger: #ff6e6e,
+  code-keyword: #ff8cff,
+  code-type: #7cc4ff,
+  code-class: #4dffd2,
+  code-class-name: #7cc4ff,
+  code-function: #ffff66,
+  code-property: #6fffff,
+  code-string: #ffc78a,
+  code-number: #c9f2b0,
+  code-comment: #b4e0a0,
+  code-syntax: #d0d0d0,
+);
+
+:root,
+:root[data-theme='midnight'] {
+  @include palette($midnight);
+  color-scheme: dark;
+}
+
+:root[data-theme='dark-plus'] {
+  @include palette($dark-plus);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  @include palette($light);
+  color-scheme: light;
+}
+
+:root[data-theme='high-contrast'] {
+  @include palette($high-contrast);
+  color-scheme: dark;
+}
+
+:root {
+  --surface-editor: var(--ide-main);
+  --surface-rail: var(--ide-10);
+  --surface-tabs: var(--ide-20);
+  --surface-panel: var(--ide-20);
+  --surface-sidebar: var(--ide-30);
+  --surface-titlebar: var(--ide-40);
+  --surface-raised: var(--ide-main);
+  --surface-input: var(--ide-minus-10);
+  --border: var(--ide-minus-10);
+  --border-strong: var(--ide-minus-20);
+  --fg-muted: var(--ide-minus-60);
+  --fg-soft: var(--ide-minus-80);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --line-highlight: color-mix(in srgb, var(--fg) 5%, transparent);
+  --focus-ring: var(--accent);
+  --shadow: 0 7px 5px -3px rgb(0 0 0 / 25%);
+  --overlay: rgb(0 0 0 / 55%);
+}
+
+:root[data-theme='high-contrast'] {
+  --border: var(--ide-minus-20);
+  --shadow: none;
+}
