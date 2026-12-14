@@ -1,5 +1,5 @@
 export const EN = {
-  'app.title': 'Murilo Rosa · Full-stack developer',
+  'app.title': 'Murilo Rosa · Senior front-end developer',
   'skip.link': 'Skip to content',
 
   'menu.file': 'File',
@@ -43,7 +43,7 @@ export const EN = {
   'terminal.placeholder': 'Run commands...',
   'terminal.input': 'Terminal command',
   'terminal.output': 'Terminal output',
-  'terminal.greeting': 'Welcome to murilo-rosa.dev. Type `help` to list commands, or press Tab to autocomplete.',
+  'terminal.greeting': 'Welcome to my portfolio. Type `help` to list commands, or press Tab to autocomplete.',
 
   'quickRun.intro': 'Click a command to run it in the terminal.',
   'warnings.empty': 'No problems have been detected in the workspace.',

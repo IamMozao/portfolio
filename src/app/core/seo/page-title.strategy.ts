@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { type RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { PortfolioRepository } from '@data/portfolio.repository';
 
-export const SITE_URL = 'https://murilo-rosa.dev';
+export const SITE_URL = 'https://iammozao.github.io/portfolio';
 
 @Injectable()
 export class PageTitleStrategy extends TitleStrategy {
@@ -17,7 +17,8 @@ export class PageTitleStrategy extends TitleStrategy {
     const file = this.buildTitle(snapshot);
     const fullTitle = file ? `${file} · ${this.profile.name}` : `${this.profile.name} · ${this.profile.headline}`;
     const description = this.description(snapshot) ?? this.profile.headline;
-    const url = `${SITE_URL}${snapshot.url === '/' ? '' : snapshot.url}`;
+    const path = snapshot.url.replace(/[?#].*$/, '').replace(/\/$/, '');
+    const url = `${SITE_URL}${path}/`;
 
     this.title.setTitle(fullTitle);
     this.meta.updateTag({ name: 'description', content: description });

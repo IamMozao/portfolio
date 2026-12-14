@@ -29,10 +29,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm run build
+      - run: npm run build -- --base-href "${{ steps.pages.outputs.base_path }}/"
       - run: cp dist/portfolio/browser/index.csr.html dist/portfolio/browser/404.html
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/portfolio/browser

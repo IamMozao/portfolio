@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const SITE = 'https://murilo-rosa.dev';
+const SITE = 'https://iammozao.github.io/portfolio';
 const technologies = readFileSync(new URL('../src/app/data/content/technologies.content.ts', import.meta.url), 'utf8');
 const ids = [...technologies.matchAll(/^\s+id: '([a-z0-9-]+)'/gm)].map(([, id]) => id);
 
 const today = new Date().toISOString().slice(0, 10);
-const paths = ['/', '/about', '/projects', '/technologies', ...ids.map((id) => `/technologies/${id}`)];
+const paths = ['/', '/about/', '/projects/', '/technologies/', ...ids.map((id) => `/technologies/${id}/`)];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

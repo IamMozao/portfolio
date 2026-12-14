@@ -43,6 +43,7 @@ export class CoffeeCommand implements TerminalCommand {
       pre("   ( (\n    ) )\n  ........\n  |      |]\n  \\      /\n   `----'"),
       text("418 I'm a teapot. But the developer runs on coffee.", 'muted'),
     );
+    return 0;
   }
 }
 
@@ -60,6 +61,7 @@ export class VimCommand implements TerminalCommand {
         'warning',
       ),
     );
+    return 0;
   }
 }
 
@@ -76,6 +78,7 @@ export class ExitCommand implements TerminalCommand {
     context.print(text('logout', 'muted'));
     await new Promise((resolve) => setTimeout(resolve, 400));
     this.workbench.exit();
+    return 0;
   }
 }
 
@@ -93,5 +96,6 @@ export class MatrixCommand implements TerminalCommand {
     context.print(text('Wake up, visitor… (press any key to exit)', 'success'));
     const rain = await this.rain();
     rain.start();
+    return 0;
   }
 }

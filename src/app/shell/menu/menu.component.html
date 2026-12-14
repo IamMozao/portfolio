@@ -19,13 +19,21 @@
   </button>
 
   @if (open()) {
-    <ul class="menu" role="menu" [id]="menuId" [attr.aria-label]="label()" (keydown)="onMenuKeydown($event)">
+    <ul class="menu" role="menu" [id]="menuId" [attr.aria-label]="label()">
       @for (item of items(); track item.label) {
         @if (item.separatorBefore) {
           <li role="separator" class="separator"></li>
         }
         <li role="none">
-          <button #menuItem type="button" role="menuitem" tabindex="-1" class="item" (click)="run(item)">
+          <button
+            #menuItem
+            type="button"
+            role="menuitem"
+            tabindex="-1"
+            class="item"
+            (click)="run(item)"
+            (keydown)="onMenuKeydown($event)"
+          >
             <span>{{ item.label }}</span>
             @if (keysFor(item); as keys) {
               <ide-kbd [keys]="keys" />

@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 .form {
   display: grid;
   gap: 1.25rem;
@@ -90,7 +92,7 @@ $previews: (
   [data-preview='#{$name}'] .swatch {
     @for $i from 1 through 3 {
       span:nth-child(#{$i}) {
-        background: nth($colors, $i);
+        background: list.nth($colors, $i);
       }
     }
   }

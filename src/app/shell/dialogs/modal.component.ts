@@ -1,13 +1,14 @@
 import { afterRenderEffect, Component, type ElementRef, input, output, viewChild } from '@angular/core';
 import { IconComponent } from '@shared/ui/icon.component';
+import { LightDismissDirective } from '@shared/ui/light-dismiss.directive';
 
 let nextModalId = 0;
 
 @Component({
   selector: 'ide-modal',
-  imports: [IconComponent],
+  imports: [IconComponent, LightDismissDirective],
   template: `
-    <dialog #dialog class="modal" [attr.aria-labelledby]="titleId" (close)="closed.emit()" (click)="onClick($event)">
+    <dialog #dialog ideLightDismiss class="modal" [attr.aria-labelledby]="titleId" (close)="closed.emit()">
       <header class="header">
         <h2 class="title" [id]="titleId">{{ heading() }}</h2>
         <button type="button" class="icon-button" (click)="dialog.close()" [attr.aria-label]="closeLabel()">
@@ -73,11 +74,5 @@ export class ModalComponent {
         element.close();
       }
     });
-  }
-
-  protected onClick(event: MouseEvent): void {
-    if (event.target === this.dialog().nativeElement) {
-      this.dialog().nativeElement.close();
-    }
   }
 }

@@ -44,7 +44,8 @@ test.describe('terminal', () => {
 
 test('command palette finds anything', async ({ page }) => {
   await page.goto('/');
-  await page.keyboard.press('ControlOrMeta+k');
+  const apple = await page.evaluate(() => /mac|iphone|ipad/i.test(navigator.userAgent));
+  await page.keyboard.press(apple ? 'Meta+k' : 'Control+k');
   const search = page.getByRole('combobox');
   await search.fill('rxjs');
   await search.press('Enter');

@@ -77,7 +77,7 @@ export interface TerminalContext {
   run(input: string): Promise<void>;
 }
 
-export type ExitCode = number | void;
+export type ExitCode = number;
 
 export interface TerminalCommand {
   readonly name: string;

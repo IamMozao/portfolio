@@ -70,9 +70,8 @@ export class PanelComponent {
     const tab = TABS[target];
     if (tab) {
       this.workbench.panelTab.set(tab.id);
-      (event.currentTarget as HTMLElement).parentElement
-        ?.querySelectorAll<HTMLElement>('[role="tab"]')
-        [target]?.focus();
+      const tabs = (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLElement>('[role="tab"]');
+      tabs?.item(target).focus();
     }
   }
 

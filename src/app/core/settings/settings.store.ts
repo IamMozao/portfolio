@@ -66,11 +66,11 @@ export class SettingsStore {
     effect(() => {
       const settings = this.state();
       const root = this.document.documentElement;
-      root.dataset['theme'] = settings.theme;
-      root.dataset['fontScale'] = settings.fontScale;
-      root.dataset['motion'] = settings.motion;
-      root.dataset['crt'] = String(settings.crt);
-      root.lang = settings.language === 'pt' ? 'pt-BR' : settings.language;
+      root.setAttribute('data-theme', settings.theme);
+      root.setAttribute('data-font-scale', settings.fontScale);
+      root.setAttribute('data-motion', settings.motion);
+      root.setAttribute('data-crt', String(settings.crt));
+      root.setAttribute('lang', settings.language === 'pt' ? 'pt-BR' : settings.language);
       if (this.isBrowser) {
         this.storage.write(STORAGE_KEY, settings);
       }

@@ -1,7 +1,7 @@
 import type { Dictionary } from './en';
 
 export const PL: Dictionary = {
-  'app.title': 'Murilo Rosa · Programista full-stack',
+  'app.title': 'Murilo Rosa · Starszy programista front-end',
   'skip.link': 'Przejdź do treści',
 
   'menu.file': 'Plik',
@@ -45,8 +45,7 @@ export const PL: Dictionary = {
   'terminal.placeholder': 'Wpisz polecenie...',
   'terminal.input': 'Polecenie terminala',
   'terminal.output': 'Wynik terminala',
-  'terminal.greeting':
-    'Witaj na murilo-rosa.dev. Wpisz `help`, aby zobaczyć polecenia, lub naciśnij Tab, aby uzupełnić.',
+  'terminal.greeting': 'Witaj w moim portfolio. Wpisz `help`, aby zobaczyć polecenia, lub naciśnij Tab, aby uzupełnić.',
 
   'quickRun.intro': 'Kliknij polecenie, aby uruchomić je w terminalu.',
   'warnings.empty': 'Nie wykryto żadnych problemów.',

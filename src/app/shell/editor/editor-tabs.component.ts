@@ -16,16 +16,16 @@ import { IconComponent } from '@shared/ui/icon.component';
           <a class="tab-link" [routerLink]="workbench.urlFor(tab.id)" [attr.aria-current]="active ? 'page' : null">
             {{ tab.file }}
           </a>
-          @if(workbench.tabs().length > 1) {
+          @if (workbench.tabs().length > 1) {
             <button
-            type="button"
-            class="tab-close"
-            (click)="workbench.closeTab(tab.id)"
-            [attr.aria-label]="'tabs.close' | t: { name: tab.file }"
+              type="button"
+              class="tab-close"
+              (click)="workbench.closeTab(tab.id)"
+              [attr.aria-label]="'tabs.close' | t: { name: tab.file }"
             >
-            <ide-icon name="x" />
+              <ide-icon name="x" />
             </button>
-            }
+          }
         </div>
       }
     </nav>

@@ -35,7 +35,7 @@ export class HelpCommand implements TerminalCommand {
         text(found.summary),
         ...(found.aliases?.length ? [text(`aliases: ${found.aliases.join(', ')}`, 'muted')] : []),
       );
-      return;
+      return 0;
     }
     context.print({
       kind: 'table',
@@ -45,6 +45,7 @@ export class HelpCommand implements TerminalCommand {
         .map((candidate) => [{ text: candidate.name, tone: 'accent' as const }, { text: candidate.summary }]),
     });
     context.print(text('Tab completes, ↑/↓ browse history, Ctrl+L clears. Some commands are hidden… 👀', 'muted'));
+    return 0;
   }
 }
 
@@ -56,6 +57,7 @@ export class ClearCommand implements TerminalCommand {
 
   run(_command: ParsedCommand, context: TerminalContext): ExitCode {
     context.clear();
+    return 0;
   }
 }
 
@@ -73,6 +75,7 @@ export class HistoryCommand implements TerminalCommand {
           .join('\n'),
       ),
     );
+    return 0;
   }
 }
 
@@ -83,6 +86,7 @@ export class EchoCommand implements TerminalCommand {
 
   run(command: ParsedCommand, context: TerminalContext): ExitCode {
     context.print(text(command.args.join(' ')));
+    return 0;
   }
 }
 
@@ -93,6 +97,7 @@ export class DateCommand implements TerminalCommand {
 
   run(_command: ParsedCommand, context: TerminalContext): ExitCode {
     context.print(text(new Date().toString()));
+    return 0;
   }
 }
 
@@ -118,7 +123,7 @@ export class ThemeCommand implements TerminalCommand {
           tone: theme === this.settings.theme() ? ('accent' as const) : ('default' as const),
         })),
       });
-      return;
+      return 0;
     }
     if (!(THEMES as readonly string[]).includes(requested)) {
       context.print(error(`theme: unknown theme "${requested}"`));
@@ -126,6 +131,7 @@ export class ThemeCommand implements TerminalCommand {
     }
     this.settings.update({ theme: requested as ThemeId });
     context.print(text(`Theme set to ${requested}.`, 'success'));
+    return 0;
   }
 }
 
@@ -145,7 +151,7 @@ export class LangCommand implements TerminalCommand {
     const requested = command.args[0];
     if (!requested) {
       context.print(text(`Current language: ${this.settings.language()}. Available: ${LANGUAGES.join(', ')}.`));
-      return;
+      return 0;
     }
     if (!(LANGUAGES as readonly string[]).includes(requested)) {
       context.print(error(`lang: unsupported language "${requested}"`));
@@ -160,6 +166,7 @@ export class LangCommand implements TerminalCommand {
         'success',
       ),
     );
+    return 0;
   }
 }
 
@@ -173,6 +180,7 @@ export class SettingsCommand implements TerminalCommand {
 
   run(): ExitCode {
     this.registry.execute('workbench.settings');
+    return 0;
   }
 }
 
@@ -220,5 +228,6 @@ export class NeofetchCommand implements TerminalCommand {
     const rows = Math.max(logo.length, info.length);
     const art = Array.from({ length: rows }, (_, index) => `${logo[index] ?? ' '.repeat(22)}   ${info[index] ?? ''}`);
     context.print(pre(art.join('\n'), 'accent'));
+    return 0;
   }
 }

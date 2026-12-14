@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://murilo-rosa.dev/sitemap.xml
+Sitemap: https://iammozao.github.io/portfolio/sitemap.xml

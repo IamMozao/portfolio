@@ -20,6 +20,7 @@ export class WhoamiCommand implements TerminalCommand {
       text(`${profile.role} · ${profile.location} · from ${profile.origin}`),
       text(`${this.queries.yearsSinceStart()} years writing software. ${profile.headline}.`, 'muted'),
     );
+    return 0;
   }
 }
 
@@ -48,7 +49,7 @@ export class ProjectsCommand implements TerminalCommand {
     });
     if (projects.length === 0) {
       context.print(text('No projects match those filters.', 'muted'));
-      return;
+      return 0;
     }
     const names = this.queries.technologiesById();
     context.print({
@@ -61,6 +62,7 @@ export class ProjectsCommand implements TerminalCommand {
         { text: project.technologies.map((id) => names.get(id)?.name ?? id).join(', '), tone: 'muted' as const },
       ]),
     });
+    return 0;
   }
 }
 
@@ -98,6 +100,7 @@ export class TechsCommand implements TerminalCommand {
       })),
       text('Tip: `techs angular` or click a bar to open its chart.', 'muted'),
     );
+    return 0;
   }
 
   private details(id: string, context: TerminalContext): ExitCode {
@@ -119,6 +122,7 @@ export class TechsCommand implements TerminalCommand {
       ),
       link(`${entry.technology.name} chart`, 'Open the chart →', `/technologies/${entry.technology.id}`),
     );
+    return 0;
   }
 }
 
@@ -145,6 +149,7 @@ export class ContactCommand implements TerminalCommand {
     if (website) {
       context.print(link('Website', `  web       ${website}`, website));
     }
+    return 0;
   }
 }
 
@@ -176,5 +181,6 @@ export class DownloadCommand implements TerminalCommand {
     }
     this.registry.execute(commandId);
     context.print(text(`Downloading ${what}… (check the WARNINGS tab if nothing happens)`, 'muted'));
+    return 0;
   }
 }

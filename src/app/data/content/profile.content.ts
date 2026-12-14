@@ -67,7 +67,7 @@ export const PROFILE: Profile = {
     linkedin: 'https://www.linkedin.com/in/mozao',
   },
   cv: {
-    regular: '/cv/murilo-rosa-cv.pdf',
-    print: '/cv/murilo-rosa-cv-print.pdf',
+    regular: 'cv/murilo-rosa-cv.pdf',
+    print: 'cv/murilo-rosa-cv-print.pdf',
   },
 };

@@ -37,6 +37,7 @@ export class LsCommand implements TerminalCommand {
             : { text: entry.name, route: entry.route },
       ),
     });
+    return 0;
   }
 }
 
@@ -73,6 +74,7 @@ export class PwdCommand implements TerminalCommand {
 
   run(_command: ParsedCommand, context: TerminalContext): ExitCode {
     context.print(text(context.cwd()));
+    return 0;
   }
 }
 
@@ -121,6 +123,7 @@ export class TreeCommand implements TerminalCommand {
         : `${'│   '.repeat(depth - 1)}├── ${node.name}${node.kind === 'dir' ? '/' : ''}`,
     );
     context.print(pre(rows.join('\n')));
+    return 0;
   }
 }
 
@@ -162,6 +165,7 @@ export class OpenCommand implements TerminalCommand {
     }
     context.print(text(`Opening ${url}…`, 'muted'));
     await this.router.navigateByUrl(url);
+    return 0;
   }
 
   private resolve(target: string, context: TerminalContext): string | undefined {

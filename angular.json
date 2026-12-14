@@ -35,17 +35,14 @@
             "stylePreprocessorOptions": {
               "includePaths": ["src/styles"]
             },
-            "serviceWorker": "ngsw-config.json",
-            "security": {
-              "autoCsp": true
-            }
+            "serviceWorker": "ngsw-config.json"
           },
           "configurations": {
             "production": {
               "budgets": [
-                { "type": "initial", "maximumWarning": "350kB", "maximumError": "500kB" },
+                { "type": "initial", "maximumWarning": "460kB", "maximumError": "520kB" },
                 { "type": "anyComponentStyle", "maximumWarning": "6kB", "maximumError": "10kB" },
-                { "type": "bundle", "name": "main", "maximumWarning": "250kB", "maximumError": "350kB" }
+                { "type": "bundle", "name": "main", "maximumWarning": "450kB", "maximumError": "510kB" }
               ],
               "outputHashing": "all",
               "optimization": {

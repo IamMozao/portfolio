@@ -1,6 +1,6 @@
 import { computed, ErrorHandler, inject, Service, signal } from '@angular/core';
 import { I18n } from '@core/i18n/i18n.service';
-import { rankByFuzzy } from '@domain/search/fuzzy-match';
+import { closestMatch } from '@domain/search/edit-distance';
 import {
   CommandLineSyntaxError,
   commonPrefix,
@@ -71,7 +71,7 @@ export class TerminalStore {
   }
 
   print(...lines: OutputLine[]): void {
-    const stamped = lines.map((line) => ({ ...line, id: this.nextId++ }) as TerminalLine);
+    const stamped = lines.map((line) => ({ ...line, id: this.nextId++ }));
     this.scrollback.update((current) => [...current, ...stamped].slice(-MAX_LINES));
   }
 
@@ -119,16 +119,19 @@ export class TerminalStore {
   private async execute(parsed: ParsedCommand): Promise<boolean> {
     const command = this.find(parsed.name);
     if (!command) {
-      const [suggestion] = rankByFuzzy(this.commands(), parsed.name, (candidate) => [candidate.name]);
+      const suggestion = closestMatch(this.commands(), parsed.name, (candidate) => [
+        candidate.name,
+        ...(candidate.aliases ?? []),
+      ]);
       this.print(error(`command not found: ${parsed.name}`));
-      if (suggestion && suggestion.score > 5) {
-        this.print(text(`Did you mean \`${suggestion.item.name}\`?`, 'muted'));
+      if (suggestion) {
+        this.print(text(`Did you mean \`${suggestion.name}\`?`, 'muted'));
       }
       return false;
     }
     try {
       const status = await command.run(parsed, this.context);
-      return status === undefined || status === 0;
+      return status === 0;
     } catch (caught) {
       this.print(error(`${parsed.name}: ${caught instanceof Error ? caught.message : String(caught)}`));
       this.errorHandler.handleError(caught);

@@ -1,9 +1,9 @@
 <dialog
   #dialog
+  ideLightDismiss
   class="palette"
   [attr.aria-label]="'palette.label' | t"
   (close)="workbench.closePalette()"
-  (click)="onBackdropClick($event)"
 >
   <div class="search">
     <ide-icon name="search" />
@@ -35,8 +35,10 @@
             role="option"
             class="option"
             [id]="'palette-option-' + row.index"
+            tabindex="-1"
             [attr.aria-selected]="row.index === active()"
             (click)="execute(row)"
+            (keydown.enter)="execute(row)"
             (pointermove)="active.set(row.index)"
           >
             <ide-icon [name]="row.icon" class="option-icon" />

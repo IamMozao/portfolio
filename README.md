@@ -2,6 +2,8 @@
 
 > A portfolio you can browse like a website, or drive like a developer.
 
+### 🌐 [Open the live site →](https://iammozao.github.io/portfolio/)
+
 Hi! 👋 I'm Murilo, a senior front-end developer and Angular expert based in Kraków, Poland. This repository is my personal website, and it's a little unusual: instead of a regular page, it's a code editor running in your browser.
 
 ## The idea
@@ -100,7 +102,7 @@ A few deliberate differences from the design:
 
 ## Deploy
 
-- **GitHub Pages**: push to `main`; the deploy workflow runs after CI passes.
+- **GitHub Pages** (where the live site runs): push to `main` and the deploy workflow publishes it after CI passes. The build picks up the `/portfolio/` path automatically. One-time setup: Settings › Pages › Source: GitHub Actions.
 - **Docker**: `docker build -t portfolio . && docker run -p 8080:8080 portfolio`.
 - **Any static host**: upload `dist/portfolio/browser` and serve `index.csr.html` for unknown paths.
 

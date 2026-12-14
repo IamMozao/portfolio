@@ -1,7 +1,7 @@
 import type { Dictionary } from './en';
 
 export const PT: Dictionary = {
-  'app.title': 'Murilo Rosa · Desenvolvedor full-stack',
+  'app.title': 'Murilo Rosa · Desenvolvedor front-end sênior',
   'skip.link': 'Pular para o conteúdo',
 
   'menu.file': 'Arquivo',
@@ -46,7 +46,7 @@ export const PT: Dictionary = {
   'terminal.input': 'Comando do terminal',
   'terminal.output': 'Saída do terminal',
   'terminal.greeting':
-    'Bem-vindo a murilo-rosa.dev. Digite `help` para ver os comandos ou pressione Tab para autocompletar.',
+    'Bem-vindo ao meu portfólio. Digite `help` para ver os comandos ou pressione Tab para autocompletar.',
 
   'quickRun.intro': 'Clique em um comando para executá-lo no terminal.',
   'warnings.empty': 'Nenhum problema foi encontrado no workspace.',

@@ -80,7 +80,7 @@ export class TerminalComponent {
       }
       case event.key === 'ArrowDown' && this.historyIndex !== null: {
         event.preventDefault();
-        this.historyIndex = (this.historyIndex ?? 0) + 1;
+        this.historyIndex = this.historyIndex + 1;
         if (this.historyIndex >= history.length) {
           this.historyIndex = null;
           this.draft.set(this.savedDraft);

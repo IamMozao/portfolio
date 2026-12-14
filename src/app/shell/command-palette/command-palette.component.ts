@@ -21,6 +21,7 @@ import { projectAnchor } from '@domain/code/portfolio-code';
 import { highlightSegments, rankByFuzzy } from '@domain/search/fuzzy-match';
 import { IconComponent } from '@shared/ui/icon.component';
 import { KbdComponent } from '@shared/ui/kbd.component';
+import { LightDismissDirective } from '@shared/ui/light-dismiss.directive';
 
 type EntryKind = 'page' | 'project' | 'technology' | 'command';
 
@@ -50,7 +51,7 @@ const GROUP_LABEL: Readonly<Record<EntryKind, TranslationKey>> = {
 
 @Component({
   selector: 'ide-command-palette',
-  imports: [IconComponent, KbdComponent, TranslatePipe],
+  imports: [IconComponent, KbdComponent, LightDismissDirective, TranslatePipe],
   templateUrl: './command-palette.component.html',
   styleUrl: './command-palette.component.scss',
 })
@@ -195,11 +196,5 @@ export class CommandPaletteComponent {
   protected execute(row: Row): void {
     this.workbench.closePalette();
     row.run();
-  }
-
-  protected onBackdropClick(event: MouseEvent): void {
-    if (event.target === this.dialog().nativeElement) {
-      this.workbench.closePalette();
-    }
   }
 }

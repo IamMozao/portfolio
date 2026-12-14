@@ -27,7 +27,7 @@ test.describe('navigation', () => {
     await expect(page).toHaveURL(/\/technologies\/angular$/);
     await expect(page.getByRole('heading', { name: /experience\.chart\.mz/ })).toBeVisible();
 
-    await page.getByRole('list').getByRole('link', { name: 'Portfolio IDE' }).click();
+    await page.getByRole('list').getByRole('link', { name: 'Portfolio IDE', exact: true }).click();
     await expect(page).toHaveURL(/\/projects#project-ide-portfolio$/);
   });
 

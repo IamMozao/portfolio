@@ -21,7 +21,7 @@ export const PAGES: readonly PageDescriptor[] = [
     file: 'welcome.page.mz',
     title: 'page.welcome',
     icon: 'book',
-    description: 'Murilo Rosa, full-stack developer in Kraków. A portfolio that works like an IDE.',
+    description: 'Murilo Rosa, senior front-end developer in Kraków. A portfolio that works like an IDE.',
     activityOrder: 3,
   },
   {
