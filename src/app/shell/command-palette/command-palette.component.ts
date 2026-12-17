@@ -128,19 +128,23 @@ export class CommandPaletteComponent {
   });
 
   protected readonly groups = computed(() => {
+    const ranked = this.ranked();
     let index = 0;
-    return GROUP_ORDER.map((kind) => ({
-      kind,
-      label: this.i18n.t(GROUP_LABEL[kind]),
-      rows: this.ranked()
-        .filter((result) => result.item.kind === kind)
-        .map((result): Row => ({
+    return GROUP_ORDER.map((kind) => {
+      const results = ranked.filter((result) => result.item.kind === kind);
+      return {
+        kind,
+        label: this.i18n.t(GROUP_LABEL[kind]),
+        bestScore: results[0]?.score ?? -Infinity,
+        rows: results.map((result): Row => ({
           ...result.item,
           index: 0,
           segments: highlightSegments(result.item.label, result.indexes),
         })),
-    }))
+      };
+    })
       .filter((group) => group.rows.length > 0)
+      .sort((a, b) => b.bestScore - a.bestScore)
       .map((group) => ({ ...group, rows: group.rows.map((row) => ({ ...row, index: index++ })) }));
   });
 

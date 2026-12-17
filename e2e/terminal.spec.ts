@@ -1,8 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('terminal', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async ({ page, isMobile }) => {
     await page.goto('/');
+    if (isMobile) {
+      await page.getByRole('button', { name: /Focus terminal/ }).click();
+    }
+    await expect(page.getByRole('textbox', { name: 'Terminal command' })).toBeVisible();
   });
 
   test('runs commands and navigates', async ({ page }) => {
@@ -29,7 +33,7 @@ test.describe('terminal', () => {
     await input.press('Enter');
     await page
       .getByRole('log')
-      .getByRole('link', { name: /Angular/ })
+      .getByRole('link', { name: /^Angular \d/ })
       .click();
     await expect(page).toHaveURL(/\/technologies\/angular$/);
   });
@@ -42,10 +46,14 @@ test.describe('terminal', () => {
   });
 });
 
-test('command palette finds anything', async ({ page }) => {
+test('command palette finds anything', async ({ page, isMobile }) => {
   await page.goto('/');
-  const apple = await page.evaluate(() => /mac|iphone|ipad/i.test(navigator.userAgent));
-  await page.keyboard.press(apple ? 'Meta+k' : 'Control+k');
+  if (isMobile) {
+    await page.getByRole('button', { name: /Show command palette/ }).click();
+  } else {
+    const apple = await page.evaluate(() => /mac|iphone|ipad/i.test(navigator.userAgent));
+    await page.keyboard.press(apple ? 'Meta+k' : 'Control+k');
+  }
   const search = page.getByRole('combobox');
   await search.fill('rxjs');
   await search.press('Enter');

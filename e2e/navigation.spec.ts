@@ -33,6 +33,6 @@ test.describe('navigation', () => {
 
   test('unknown technologies are a 404, not an empty chart', async ({ page }) => {
     await page.goto('/technologies/cobol');
-    await expect(page.locator('text=ENOENT')).toBeVisible();
+    await expect(page.getByText('ENOENT', { exact: true })).toBeVisible();
   });
 });
