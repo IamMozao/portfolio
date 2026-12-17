@@ -36,7 +36,7 @@ const BRUSH: readonly string[] = [
         <svg:path [attr.d]="d" />
       }
       @for (d of brush; track $index) {
-        <svg:path class="brush" [attr.d]="d" />
+        <svg:path [attr.d]="d" />
       }
     </svg>
   `,
@@ -49,9 +49,6 @@ const BRUSH: readonly string[] = [
       width: 100%;
       height: auto;
       overflow: visible;
-    }
-    .brush {
-      fill: var(--logo-brush-color, currentColor);
     }
   `,
 })
