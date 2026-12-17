@@ -7,12 +7,13 @@ import { NAVIGABLE_PAGES } from '@core/workbench/pages';
 import { WorkbenchStore } from '@core/workbench/workbench.store';
 import { IconComponent } from '@shared/ui/icon.component';
 import { KbdComponent } from '@shared/ui/kbd.component';
+import { LogoComponent } from '@shared/ui/logo.component';
 import { TerminalStore } from '@terminal/terminal.store';
 import { type MenuItem, MenuComponent } from '../menu/menu.component';
 
 @Component({
   selector: 'ide-title-bar',
-  imports: [RouterLink, MenuComponent, IconComponent, KbdComponent, TranslatePipe],
+  imports: [RouterLink, MenuComponent, IconComponent, KbdComponent, LogoComponent, TranslatePipe],
   templateUrl: './title-bar.component.html',
   styleUrl: './title-bar.component.scss',
 })

@@ -24,6 +24,11 @@
   }
 }
 
+.logo-mark {
+  width: 1.75rem;
+  --logo-brush-color: var(--accent);
+}
+
 .menus {
   display: flex;
   gap: 0.75rem;
