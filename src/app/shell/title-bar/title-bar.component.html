@@ -9,7 +9,13 @@
     <ide-menu [label]="'menu.help' | t" [items]="helpMenu()" />
   </nav>
 
-  <button type="button" class="search" (click)="workbench.openPalette()" aria-haspopup="dialog">
+  <button
+    type="button"
+    class="search"
+    (click)="workbench.openPalette()"
+    aria-haspopup="dialog"
+    [attr.aria-label]="'search.placeholder' | t"
+  >
     <ide-icon name="search" class="search-icon" />
     <span class="search-label">{{ 'search.placeholder' | t }}</span>
     @if (paletteKeys().length) {

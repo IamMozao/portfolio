@@ -44,6 +44,25 @@ const PAIRS = [
   ['ide-minus-40', 'ide-main', 3, 'tile and control outlines (non-text)'],
 ];
 
+const technologies = readFileSync(new URL('../src/app/data/content/technologies.content.ts', import.meta.url), 'utf8');
+const TECH_COLORS = [...technologies.matchAll(/color: '(#[0-9a-f]{6})'/gi)].map(([, hex]) => hex);
+
+const inkShares = Object.fromEntries(
+  [...source.matchAll(/\$([\w-]+): \(([\s\S]*?)\);/g)].map(([, name, body]) => [
+    name,
+    Number(/tech-ink: (\d+)%/.exec(body)?.[1] ?? 0) / 100,
+  ]),
+);
+
+const mix = (color, ink, share) =>
+  `#${[1, 3, 5]
+    .map((index) => {
+      const value =
+        parseInt(color.slice(index, index + 2), 16) * (1 - share) + parseInt(ink.slice(index, index + 2), 16) * share;
+      return Math.round(value).toString(16).padStart(2, '0');
+    })
+    .join('')}`;
+
 let failures = 0;
 for (const [theme, palette] of Object.entries(themes)) {
   const rows = PAIRS.map(([fg, bg, min, usage]) => {
@@ -52,6 +71,18 @@ for (const [theme, palette] of Object.entries(themes)) {
     if (!ok) failures++;
     return `${ok ? '✓' : '✗'} ${value.toFixed(2).padStart(5)}:1  ${fg} on ${bg} (${usage}, needs ${min})`;
   });
+  const share = inkShares[theme] ?? 0;
+  const [worst] = TECH_COLORS.map((color) => ({
+    color,
+    value: ratio(mix(color, palette['fg'], share), palette['ide-main']),
+  })).sort((a, b) => a.value - b.value);
+  if (worst) {
+    const ok = worst.value >= 3;
+    if (!ok) failures++;
+    rows.push(
+      `${ok ? '✓' : '✗'} ${worst.value.toFixed(2).padStart(5)}:1  technology monograms, ${TECH_COLORS.length} brand colours with ${Math.round(share * 100)}% fg (worst ${worst.color}, needs 3)`,
+    );
+  }
   console.log(`\n${theme}\n${rows.join('\n')}`);
 }
 console.log(failures ? `\n${failures} pair(s) below WCAG AA` : '\nAll pairs meet WCAG AA');
