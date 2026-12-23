@@ -11,6 +11,7 @@ export interface PageDescriptor {
   readonly title: TranslationKey;
   readonly icon: IconName;
   readonly description: string;
+  readonly pageTitle: string;
   readonly activityOrder: number | null;
 }
 
@@ -21,7 +22,9 @@ export const PAGES: readonly PageDescriptor[] = [
     file: 'welcome.page.mz',
     title: 'page.welcome',
     icon: 'book',
-    description: 'Murilo Rosa, senior front-end developer in Kraków. A portfolio that works like an IDE.',
+    description:
+      'Senior front-end developer and Angular expert in Kraków, available for freelance work. My portfolio is a working code editor: open the terminal and type help.',
+    pageTitle: 'Murilo Rosa · Senior Front-end Developer',
     activityOrder: 3,
   },
   {
@@ -31,6 +34,7 @@ export const PAGES: readonly PageDescriptor[] = [
     title: 'page.about',
     icon: 'user',
     description: 'About Murilo Rosa: background, languages and experience.',
+    pageTitle: 'About · Murilo Rosa',
     activityOrder: 0,
   },
   {
@@ -40,6 +44,7 @@ export const PAGES: readonly PageDescriptor[] = [
     title: 'page.projects',
     icon: 'folder',
     description: 'Projects Murilo Rosa has worked on, year by year, with the technologies used.',
+    pageTitle: 'Projects · Murilo Rosa',
     activityOrder: 1,
   },
   {
@@ -49,6 +54,7 @@ export const PAGES: readonly PageDescriptor[] = [
     title: 'page.technologies',
     icon: 'git-branch',
     description: 'Technologies Murilo Rosa works with and years of experience in each.',
+    pageTitle: 'Technologies · Murilo Rosa',
     activityOrder: 2,
   },
   {
@@ -58,6 +64,7 @@ export const PAGES: readonly PageDescriptor[] = [
     title: 'page.contact',
     icon: 'mail',
     description: 'Send Murilo Rosa an email about your project, straight from the editor.',
+    pageTitle: 'Contact · Murilo Rosa',
     activityOrder: 4,
   },
   {
@@ -67,6 +74,7 @@ export const PAGES: readonly PageDescriptor[] = [
     title: 'page.notFound',
     icon: 'alert-circle',
     description: 'Page not found.',
+    pageTitle: 'Page not found · Murilo Rosa',
     activityOrder: null,
   },
 ];

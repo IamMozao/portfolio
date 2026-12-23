@@ -6,7 +6,9 @@ test.describe('navigation', () => {
     const page = await context.newPage();
     await page.goto('/about');
     await expect(page.locator('text=export class AboutMe')).toBeVisible();
-    await expect(page).toHaveTitle(/about\.page\.mz/);
+    await expect(page).toHaveTitle('About · Murilo Rosa');
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'About · Murilo Rosa');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-image\.png$/);
     await context.close();
   });
 

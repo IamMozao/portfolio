@@ -5,7 +5,7 @@ import { PortfolioRepository } from '@data/portfolio.repository';
 
 const page = (id: PageId): Pick<Route, 'title' | 'data'> => {
   const descriptor = pageById(id);
-  return { title: descriptor.file, data: { page: id, description: descriptor.description } };
+  return { title: descriptor.pageTitle, data: { page: id, description: descriptor.description } };
 };
 
 const knownTechnology = (_route: Route, segments: UrlSegment[]): boolean =>
