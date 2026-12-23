@@ -74,7 +74,11 @@
   .group--bottom {
     flex-direction: row;
     gap: 0;
-    flex: 1;
+    flex: 5;
+  }
+
+  .group--bottom {
+    flex: 2;
   }
 
   .group > li {

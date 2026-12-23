@@ -62,6 +62,12 @@ describe('TerminalStore', () => {
     expect(router.url).toBe('/technologies/angular');
   });
 
+  it('opens the email page from its file name', async () => {
+    const router = TestBed.inject(Router);
+    await terminal.run('open email.page.mz');
+    expect(router.url).toBe('/contact');
+  });
+
   it('reports syntax errors instead of throwing', async () => {
     await terminal.run('echo "unterminated');
     expect(texts(terminal.lines()).some((text) => text.startsWith('bash:'))).toBe(true);

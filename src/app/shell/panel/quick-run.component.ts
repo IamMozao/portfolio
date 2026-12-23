@@ -18,6 +18,7 @@ export const QUICK_RUN_COMMANDS: readonly string[] = [
   'theme light',
   'lang pt',
   'contact',
+  'email',
   'download cv',
   'download print',
 ];

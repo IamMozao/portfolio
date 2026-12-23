@@ -1,0 +1,114 @@
+@if (composer.status() === 'sent') {
+  <section class="sent">
+    <h1 #sentHeading class="sent-title" tabindex="-1">
+      {{ 'contact.sent' | t: { name: composer.draft().name.trim() } }}
+    </h1>
+    <p>{{ 'contact.sent.body' | t: { email: composer.draft().email.trim() } }}</p>
+    <button type="button" class="button" (click)="writeAnother()">{{ 'contact.another' | t }}</button>
+  </section>
+} @else {
+  <h1 class="visually-hidden">{{ 'page.contact' | t }}</h1>
+  <form
+    class="email"
+    novalidate
+    [attr.aria-label]="'page.contact' | t"
+    (submit)="submit($event, trap.checked)"
+    (keydown)="onKeydown($event, trap.checked)"
+  >
+    <div class="row">
+      <span class="number" aria-hidden="true">1</span>
+      <span class="key">{{ 'contact.to' | t }}</span>
+      <p class="value recipient">
+        {{ recipient }} <span class="address">&lt;{{ composer.recipient }}&gt;</span>
+      </p>
+    </div>
+
+    @for (field of fields; track field.id; let index = $index) {
+      @let error = errorFor(field.id);
+      <div class="row">
+        <span class="number" aria-hidden="true">{{ index + 2 }}</span>
+        <label class="key" [for]="'email-' + field.id">{{ field.label | t }}</label>
+        <div class="value">
+          <input
+            #control
+            class="control"
+            [id]="'email-' + field.id"
+            [type]="field.type"
+            [name]="field.id"
+            [autocomplete]="field.autocomplete"
+            [maxLength]="limits[field.id]"
+            [placeholder]="field.hint | t"
+            [readOnly]="composer.status() === 'sending'"
+            [value]="composer.draft()[field.id]"
+            [attr.aria-required]="field.id !== 'subject'"
+            [attr.aria-invalid]="!!error"
+            [attr.aria-describedby]="error ? 'email-' + field.id + '-error' : null"
+            (input)="composer.write(field.id, control.value)"
+            (blur)="onBlur(field.id)"
+          />
+          @if (error) {
+            <p class="error" [id]="'email-' + field.id + '-error'">{{ error | t }}</p>
+          }
+        </div>
+      </div>
+    }
+
+    @let messageError = errorFor('message');
+    <div class="row">
+      <span class="number" aria-hidden="true">{{ firstMessageLine - 1 }}</span>
+      <div class="value divider">
+        @if (messageError) {
+          <p class="error" id="email-message-error">{{ messageError | t }}</p>
+        }
+      </div>
+    </div>
+
+    <label class="visually-hidden" for="email-message">{{ 'contact.message' | t }}</label>
+    <div class="message">
+      <div class="mirror" aria-hidden="true">
+        @for (line of messageLines(); track $index) {
+          <div class="mirror-line">
+            <span class="number">{{ $index + firstMessageLine }}</span>
+            <span class="mirror-text">{{ line || '&#8203;' }}</span>
+          </div>
+        }
+      </div>
+      <textarea
+        #control
+        #message
+        id="email-message"
+        class="control message-control"
+        name="message"
+        autocomplete="off"
+        [maxLength]="limits.message"
+        [placeholder]="'contact.message.hint' | t"
+        [readOnly]="composer.status() === 'sending'"
+        [value]="composer.draft().message"
+        aria-required="true"
+        [attr.aria-invalid]="!!messageError"
+        [attr.aria-describedby]="messageError ? 'email-message-error' : null"
+        (input)="composer.write('message', message.value)"
+      ></textarea>
+    </div>
+
+    <input #trap class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <footer class="actions">
+      <button type="submit" class="button button--primary" [attr.aria-disabled]="composer.status() === 'sending'">
+        <ide-icon name="mail" />
+        {{ (composer.status() === 'sending' ? 'contact.sending' : 'contact.send') | t }}
+      </button>
+      <ide-kbd class="keys" [keys]="sendKeys" />
+      <div class="status" role="status">
+        @if (composer.status() === 'failed') {
+          <p class="error">
+            {{ 'contact.failed' | t }}
+            <a [href]="composer.mailto()">{{ 'contact.openApp' | t }}</a>
+          </p>
+        } @else {
+          <p class="notice">{{ (composer.sendsDirectly ? 'contact.via' : 'contact.viaApp') | t }}</p>
+        }
+      </div>
+    </footer>
+  </form>
+}

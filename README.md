@@ -10,9 +10,10 @@ Hi! 👋 I'm Murilo, a senior front-end developer and Angular expert based in Kr
 
 Developers spend their days inside an IDE, so I built my portfolio as one. Work with what you know, right?
 
-- **Every page is a file.** `welcome.page.mz`, `about.page.mz`, `projects.page.mz` and `techs.page.mz` open in editor tabs, with line numbers and breadcrumbs.
+- **Every page is a file.** `welcome.page.mz`, `about.page.mz`, `projects.page.mz`, `techs.page.mz` and `email.page.mz` open in editor tabs, with line numbers and breadcrumbs.
 - **My career is the source code.** The About page is a TypeScript class, each job is a function, and every technology in a project links to a chart of how long I've worked with it.
 - **The terminal really works.** Type `help` to start, `ls` and `cd` around a file system built from my CV, `techs` for a bar chart, or `contact` to reach me. A few commands are hidden. 👀
+- **You can write to me from here.** `email.page.mz` is a small email editor, already addressed to me. `Ctrl/⌘+Enter` sends it.
 - **No terminal skills needed.** Everything also works with clicks, menus and the search bar (`Ctrl/⌘+K`).
 
 ## Designed in Figma first
@@ -35,6 +36,7 @@ It's the same in my day-to-day work: I gather requirements, design mockups and p
 | `neofetch`                       | system info, Linux style                               |
 | `theme light` · `lang pt`        | another theme or language (English, Português, Polski) |
 | `download cv` · `download print` | my CV, designed or printable                           |
+| `email`                          | a new email, addressed to me                           |
 | `Ctrl/⌘+K`                       | search for anything                                    |
 
 ## Run it locally
@@ -87,6 +89,10 @@ A technology's `years` field holds the number from my CV. Technologies without i
 
 The CVs live in `public/cv/`: `murilo-rosa-cv.pdf` (designed) and `murilo-rosa-cv-print.pdf` (print version). To update them, replace the files and keep the names.
 
+### Email delivery
+
+The site is static, so emails from `email.page.mz` are delivered by [Web3Forms](https://web3forms.com). Its access key goes in `WEB3FORMS_ACCESS_KEY` in `src/app/core/email/email.config.ts`. The key is public by design: all it can do is send email to the address it was created for. Without a key, **Send email** opens the visitor's email app with everything filled in.
+
 While `npm start` runs, the **WARNINGS** tab points out content problems, like a technology id with a typo.
 
 ## From Figma to code
@@ -96,9 +102,9 @@ A few deliberate differences from the design:
 - The text comes from the hidden "Real" layers, with typos fixed.
 - Syntax like `const` and brackets is dimmed, so the content stands out; the dimmest colours still meet WCAG AA contrast.
 - **Focus terminal is ``Ctrl+` ``**, not Ctrl+T, because browsers reserve Ctrl+T for a new tab.
-- The File menu opens the four real pages.
+- The File menu opens the real pages.
 - The placeholder symbol on the landing page is my logo.
-- Added: a phone layout, four themes and the chart split view on the Technologies page.
+- Added: a phone layout, four themes, the email page and the chart split view on the Technologies page.
 
 ## Deploy
 
@@ -108,4 +114,4 @@ A few deliberate differences from the design:
 
 ## Say hi
 
-Looking for a front-end developer for your project? Email me at [murilo.dev@proton.me](mailto:murilo.dev@proton.me) or find me on [LinkedIn](https://www.linkedin.com/in/mozao).
+Looking for a front-end developer for your project? [Write to me from the site](https://iammozao.github.io/portfolio/contact/), email me at [murilo.dev@proton.me](mailto:murilo.dev@proton.me) or find me on [LinkedIn](https://www.linkedin.com/in/mozao).

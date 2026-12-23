@@ -2,7 +2,7 @@ import type { ActivatedRouteSnapshot } from '@angular/router';
 import type { TranslationKey } from '../i18n/translations/en';
 import type { IconName } from '../ui/icon-set';
 
-export type PageId = 'welcome' | 'about' | 'projects' | 'technologies' | 'not-found';
+export type PageId = 'welcome' | 'about' | 'projects' | 'technologies' | 'contact' | 'not-found';
 
 export interface PageDescriptor {
   readonly id: PageId;
@@ -50,6 +50,15 @@ export const PAGES: readonly PageDescriptor[] = [
     icon: 'git-branch',
     description: 'Technologies Murilo Rosa works with and years of experience in each.',
     activityOrder: 2,
+  },
+  {
+    id: 'contact',
+    path: 'contact',
+    file: 'email.page.mz',
+    title: 'page.contact',
+    icon: 'mail',
+    description: 'Send Murilo Rosa an email about your project, straight from the editor.',
+    activityOrder: 4,
   },
   {
     id: 'not-found',

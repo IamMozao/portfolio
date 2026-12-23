@@ -137,6 +137,7 @@ export class ContactCommand implements TerminalCommand {
   run(_command: ParsedCommand, context: TerminalContext): ExitCode {
     const { email, linkedin, github, website } = this.queries.profile().contact;
     context.print(text("Let's build something. Reach me at:", 'accent'));
+    context.print(link('Send an email', '  write me right here →', '/contact'));
     if (email) {
       context.print(link('Email', `  email     ${email}`, `mailto:${email}`));
     }
@@ -149,6 +150,21 @@ export class ContactCommand implements TerminalCommand {
     if (website) {
       context.print(link('Website', `  web       ${website}`, website));
     }
+    return 0;
+  }
+}
+
+@Injectable()
+export class EmailCommand implements TerminalCommand {
+  private readonly registry = inject(CommandRegistry);
+
+  readonly name = 'email';
+  readonly aliases = ['mail', 'sendmail'];
+  readonly summary = 'Write me an email without leaving the site.';
+
+  run(_command: ParsedCommand, context: TerminalContext): ExitCode {
+    this.registry.execute('workbench.open.contact');
+    context.print(text('Opening email.page.mz…', 'muted'));
     return 0;
   }
 }

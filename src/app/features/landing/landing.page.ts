@@ -11,6 +11,7 @@ const SHORTCUTS: readonly { commandId: string; label: TranslationKey }[] = [
   { commandId: 'workbench.help', label: 'command.help' },
   { commandId: 'workbench.terminal', label: 'command.terminal' },
   { commandId: 'file.downloadCv', label: 'command.downloadCv' },
+  { commandId: 'workbench.open.contact', label: 'page.contact' },
   { commandId: 'workbench.settings', label: 'command.settings' },
   { commandId: 'workbench.palette', label: 'command.palette' },
 ];

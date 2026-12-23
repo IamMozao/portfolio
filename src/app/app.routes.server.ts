@@ -17,5 +17,6 @@ export const serverRoutes: ServerRoute[] = [
           .map((technology) => ({ slug: technology.id })),
       ),
   },
+  { path: 'contact', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Client },
 ];

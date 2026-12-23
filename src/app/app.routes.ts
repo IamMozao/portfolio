@@ -39,6 +39,11 @@ export const routes: Routes = [
     loadComponent: () => import('@features/technologies/technologies.page'),
     ...page('technologies'),
   },
+  {
+    path: 'contact',
+    loadComponent: () => import('@features/contact/contact.page'),
+    ...page('contact'),
+  },
   { path: 'skills', redirectTo: 'technologies' },
   { path: 'career', redirectTo: 'projects' },
   {

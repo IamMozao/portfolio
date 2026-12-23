@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist/portfolio/browser",
-      "url": ["/", "/about/", "/projects/", "/technologies/"],
+      "url": ["/", "/about/", "/projects/", "/technologies/", "/contact/"],
       "numberOfRuns": 3
     },
     "assert": {

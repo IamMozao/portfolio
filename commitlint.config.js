@@ -15,6 +15,7 @@ module.exports = {
         'about',
         'projects',
         'technologies',
+        'contact',
         'styles',
         'ci',
         'deps',

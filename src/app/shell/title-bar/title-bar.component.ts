@@ -27,10 +27,11 @@ export class TitleBarComponent {
   protected readonly paletteKeys = computed(() => this.shortcuts.keysFor('workbench.palette') ?? []);
 
   protected readonly fileMenu = computed<MenuItem[]>(() => [
-    ...NAVIGABLE_PAGES.map((page) => ({
+    ...NAVIGABLE_PAGES.filter((page) => page.id !== 'contact').map((page) => ({
       label: this.i18n.t('menu.open', { page: this.i18n.t(page.title) }),
       commandId: `workbench.open.${page.id}`,
     })),
+    { label: this.i18n.t('page.contact'), commandId: 'workbench.open.contact', separatorBefore: true },
     { label: this.i18n.t('command.settings'), commandId: 'workbench.settings', separatorBefore: true },
     { label: this.i18n.t('command.exit'), commandId: 'workbench.exit', separatorBefore: true },
   ]);

@@ -10,6 +10,7 @@ import { PortfolioQueries } from '@data/portfolio.queries';
 import { PortfolioRepository } from '@data/portfolio.repository';
 import { CommandRegistry, type IdeCommand } from '../commands/command-registry';
 import { DownloadService } from '../downloads/download.service';
+import { EMAIL_ACCESS_KEY } from '../email/email.config';
 import { ProblemsStore } from '../errors/problems.store';
 import { SettingsStore } from '../settings/settings.store';
 import { ShortcutService } from '../shortcuts/shortcut.service';
@@ -25,12 +26,12 @@ function workbenchCommands(): IdeCommand[] {
 
   const openPages = NAVIGABLE_PAGES.map((page, index): IdeCommand => ({
     id: `workbench.open.${page.id}`,
-    title: 'command.goTo',
+    title: page.id === 'contact' ? page.title : 'command.goTo',
     titleParams: { page: page.file },
     category: 'category.go',
     icon: page.icon,
     keybindings: [`Alt+${index + 1}`],
-    keywords: [page.id, page.path],
+    keywords: [page.id, page.path, ...(page.id === 'contact' ? ['mail', 'message', 'hire'] : [])],
     run: () => workbench.open(page.id),
   }));
 
@@ -172,6 +173,13 @@ export function provideWorkbench(): EnvironmentProviders {
       if (isDevMode()) {
         for (const issue of queries.contentIssues()) {
           problems.report(issue.severity, 'content', issue.message);
+        }
+        if (!inject(EMAIL_ACCESS_KEY)) {
+          problems.report(
+            'warning',
+            'email',
+            'WEB3FORMS_ACCESS_KEY is empty in email.config.ts, so "Send email" opens the visitor\'s email app.',
+          );
         }
       }
       problems.report('info', 'murilo', 'Available for freelance work. Type `contact` in the terminal.');

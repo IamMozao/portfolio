@@ -11,6 +11,7 @@ import { CatCommand, CdCommand, LsCommand, OpenCommand, PwdCommand, TreeCommand 
 import {
   ContactCommand,
   DownloadCommand,
+  EmailCommand,
   ProjectsCommand,
   TechsCommand,
   WhoamiCommand,
@@ -41,6 +42,7 @@ export function provideTerminal(): EnvironmentProviders {
       ProjectsCommand,
       TechsCommand,
       ContactCommand,
+      EmailCommand,
       DownloadCommand,
       HelpCommand,
       ClearCommand,

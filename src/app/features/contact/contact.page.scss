@@ -1,0 +1,253 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100%;
+  font-family: var(--font-code);
+  font-size: 1rem;
+  line-height: var(--code-line-height);
+}
+
+.email {
+  display: flex;
+  flex-direction: column;
+  padding-block-start: 1rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--gutter-width) 9.5rem minmax(0, 1fr);
+  max-width: 62rem;
+  padding-inline-end: 1rem;
+
+  &:focus-within {
+    background: var(--line-highlight);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+}
+
+.number {
+  padding-inline-start: 1.125rem;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.key {
+  color: var(--code-property);
+
+  &::after {
+    content: ':';
+    color: var(--code-syntax);
+  }
+}
+
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.recipient {
+  column-gap: 1ch;
+  color: var(--code-string);
+  overflow-wrap: anywhere;
+}
+
+.address {
+  color: var(--code-syntax);
+}
+
+.control {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--fg);
+  line-height: inherit;
+  caret-color: var(--accent);
+
+  &::placeholder {
+    color: var(--fg-muted);
+    opacity: 1;
+  }
+}
+
+input.control {
+  flex: 1 1 14rem;
+  min-width: 0;
+  height: var(--code-line-height);
+  border-block-end: 1px dashed var(--ide-minus-40);
+
+  &:focus {
+    border-block-end: 1px solid var(--accent);
+  }
+
+  &[aria-invalid='true'] {
+    border-block-end: 2px solid var(--danger);
+  }
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+
+  a {
+    color: var(--fg);
+    text-underline-offset: 0.25em;
+  }
+}
+
+.divider {
+  grid-column: 2 / -1;
+  align-items: center;
+  min-height: var(--code-line-height);
+
+  &::before {
+    content: '';
+    flex: 1;
+    border-block-start: 1px solid var(--border-strong);
+  }
+}
+
+.message {
+  position: relative;
+  max-width: 62rem;
+
+  &:focus-within {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+}
+
+.mirror-line {
+  display: grid;
+  grid-template-columns: var(--gutter-width) minmax(0, 1fr);
+  padding-inline-end: 1rem;
+}
+
+.mirror-text {
+  visibility: hidden;
+}
+
+.mirror-text,
+.message-control {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.message-control {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--gutter-width) 1rem;
+  width: calc(100% - var(--gutter-width) - 1rem);
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+}
+
+.trap {
+  display: none;
+}
+
+.actions {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block-start: auto;
+  padding: 0.75rem 1.5rem 0.75rem var(--gutter-width);
+  border-block-start: 1px solid var(--border);
+  background: var(--surface-editor);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 1.125rem;
+  line-height: 1.2;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.button--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 500;
+
+  &:hover {
+    background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+  }
+
+  &[aria-disabled='true'] {
+    cursor: progress;
+  }
+}
+
+.status {
+  flex: 1 1 16rem;
+  line-height: 1.5;
+}
+
+.notice {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+.sent {
+  max-width: 62rem;
+  padding: 3rem 2rem 3rem var(--gutter-width);
+
+  p {
+    margin: 0.5rem 0 2rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.sent-title {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.25;
+  outline: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .row {
+    grid-template-columns: var(--gutter-width) minmax(0, 1fr);
+    padding-block-end: 0.5rem;
+  }
+
+  .value {
+    grid-column: 2;
+  }
+
+  .divider {
+    grid-column: 2;
+  }
+
+  .actions {
+    padding-inline: 1.125rem;
+  }
+
+  .keys {
+    display: none;
+  }
+}
